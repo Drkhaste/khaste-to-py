@@ -1,0 +1,225 @@
+/* Custom styles for the medical notes project */
+
+/* Test page styles */
+.test-container {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: .5rem;
+    background-color: var(--bg-card);
+}
+
+.question {
+    margin-bottom: 1.5rem;
+}
+
+.options .form-check {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.form-check-input {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 1.5em;
+    height: 1.5em;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    margin-right: -1.5em;
+    margin-left: 10px;
+    outline: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary);
+}
+
+.form-check-label {
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    font-family: 'Vazirmatn', sans-serif;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0d6e64; /* A slightly darker shade of primary */
+}
+
+.explanation {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: var(--bg-body);
+    border-radius: .5rem;
+}
+
+.correct-answer {
+    color: #28a745; /* Green for correct answer */
+    font-weight: bold;
+}
+
+.incorrect-answer {
+    color: #dc3545; /* Red for incorrect answer */
+    text-decoration: line-through;
+}
+
+.test-passport {
+    margin-top: 2rem;
+    padding: 1rem;
+    background-color: var(--bg-card);
+    border: 1px solid #ddd;
+    border-radius: .5rem;
+}
+
+.test-passport .identifier {
+    font-weight: bold;
+}
+
+/* Breadcrumb styles */
+.breadcrumb-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.breadcrumb-item {
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 10px;
+    background-color: var(--bg-card);
+}
+
+/* فقط موبایل */
+@media (max-width: 768px) {
+    .breadcrumb-item {
+        font-size: 10px;
+    }
+}
+
+.breadcrumb-item a, .breadcrumb-item span {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.breadcrumb-item.active span {
+    color: var(--text-main);
+}
+
+.topic-list {
+    list-style: none;
+    padding: 0;
+}
+
+.topic-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.topic-list-item:last-child {
+    border-bottom: none;
+}
+
+.topic-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-topic, .btn-topic-test {
+    padding: 5px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-topic {
+    background-color: var(--primary);
+}
+
+.btn-topic-test {
+    background-color: #f59e0b; /* Amber */
+}
+
+/* Topic Section Cards */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+details.section-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color, #e2e8f0);
+    overflow: hidden;
+}
+
+details[open] {
+    border-color: var(--primary);
+}
+
+summary {
+    padding: 15px 20px;
+    cursor: pointer;
+    list-style: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+.sec-title i {
+    color: var(--primary);
+    margin-left: 10px;
+    width: 25px;
+    text-align: center;
+}
+
+.card-content {
+    padding: 20px;
+    line-height: 1.8;
+    border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.card-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.topic-box {
+    background: var(--bg-card);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--primary);
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Fix wpautop display issues for test questions */
+.test-question p {
+    display: inline;
+}
+
+.correct-answer-feedback p, .fc-ans p {
+    margin-top: 0;
+}
