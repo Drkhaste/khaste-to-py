@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}دکتر خسته{% endblock %}</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/wp-style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/theme-style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/med-custom.css' %}">
+    <link rel="stylesheet" href="{% static 'css/med-flashcard.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="dr-khasteh-theme">
+    <header class="sticky-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <a href="/" class="site-title">دکتر خسته</a>
+            </div>
+            <nav class="main-navigation">
+                <ul>
+                    <li><a href="{% url 'courses:course_list' %}">دوره‌ها</a></li>
+                    <li><a href="{% url 'leitner:dashboard' %}">لایتنر</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="theme-toggle" id="theme-toggle"><i class="fa-solid fa-moon"></i></div>
+                {% if user.is_authenticated %}
+                    <span>{{ user.username }}</span>
+                {% else %}
+                    <a href="{% url 'admin:index' %}">ورود</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-info">© {% now "Y" %} دکتر خسته - تمامی حقوق محفوظ است.</div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="{% static 'js/theme-scripts.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

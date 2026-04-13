@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/leitner-style.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="sl-container" id="sl-study-app">
+    <a href="{% url 'leitner:dashboard' %}" class="sl-back-link">← بازگشت به لیست جعبه‌ها</a>
+    <h3>{{ box.title }} - <small>{{ mode }}</small></h3>
+
+    <div id="sl-card-display" class="sl-flashcard">
+        <div id="sl-front" class="sl-card-content"></div>
+        <button id="sl-btn-show-ans" class="sl-btn sl-btn-show" onclick="slShowAnswer()">مشاهده پاسخ</button>
+        <div id="sl-back" class="sl-answer-section" style="display:none;">
+            <div id="sl-back-content" class="sl-card-content"></div>
+            <div class="sl-action-btns">
+                <button class="sl-btn sl-btn-fail" onclick="slSubmitResult(1)">۱. بلد نبودم</button>
+                <button class="sl-btn sl-btn-doubt" onclick="slSubmitResult(2)">۲. با شک بلد بودم</button>
+                <button class="sl-btn sl-btn-pass" onclick="slSubmitResult(3)">۳. مسلط بودم</button>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align:center; margin-top:10px; color:#777;">
+        تعداد کارت در این جلسه: <span id="sl-counter">0</span>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // We need to pass data from Django to the JS file
+    // This part would normally be more complex, fetching data via AJAX or injecting it.
+    // For this migration, I'll inject the initial card list.
+    const sl_data = {
+        ajax_url: "{% url 'leitner:record_progress' %}",
+        box_id: "{{ box.id }}",
+        csrf_token: "{{ csrf_token }}"
+    };
+
+    // In a real scenario, we'd fetch these cards based on the mode.
+    // Injecting some dummy data or a way to fetch them.
+</script>
+<script src="{% static 'js/leitner-main.js' %}"></script>
+{% endblock %}

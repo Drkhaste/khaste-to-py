@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="breadcrumb-container">
+    <div class="breadcrumb-item"><a href="{% url 'courses:course_detail' topic.lesson.course.slug %}">{{ topic.lesson.course.title }}</a></div>
+    <div class="breadcrumb-item"><a href="{% url 'courses:course_detail' topic.lesson.course.slug %}">{{ topic.lesson.title }}</a></div>
+    <div class="breadcrumb-item"><a href="{% url 'courses:topic_detail' topic.lesson.course.slug topic.lesson.slug topic.slug %}">{{ topic.title }}</a></div>
+    <div class="breadcrumb-item active"><span>تست‌ها</span></div>
+</div>
+
+{% for test in tests %}
+    <div class="test-card" id="test-{{ forloop.counter0 }}">
+        <div class="test-question">{{ forloop.counter }}. {{ test.question|safe }}</div>
+        <div class="test-options">
+            <div>
+                <input type="radio" name="option-{{ forloop.counter0 }}" id="option-{{ forloop.counter0 }}-1" value="1">
+                <label for="option-{{ forloop.counter0 }}-1">{{ test.option1 }}</label>
+            </div>
+            <div>
+                <input type="radio" name="option-{{ forloop.counter0 }}" id="option-{{ forloop.counter0 }}-2" value="2">
+                <label for="option-{{ forloop.counter0 }}-2">{{ test.option2 }}</label>
+            </div>
+            {% if test.option3 %}
+            <div>
+                <input type="radio" name="option-{{ forloop.counter0 }}" id="option-{{ forloop.counter0 }}-3" value="3">
+                <label for="option-{{ forloop.counter0 }}-3">{{ test.option3 }}</label>
+            </div>
+            {% endif %}
+            {% if test.option4 %}
+            <div>
+                <input type="radio" name="option-{{ forloop.counter0 }}" id="option-{{ forloop.counter0 }}-4" value="4">
+                <label for="option-{{ forloop.counter0 }}-4">{{ test.option4 }}</label>
+            </div>
+            {% endif %}
+        </div>
+        <button class="check-answer-btn" onclick="checkAnswer({{ forloop.counter0 }}, '{{ test.correct_option }}')">بررسی پاسخ</button>
+        <div class="correct-answer-feedback" id="feedback-{{ forloop.counter0 }}" style="display:none;">
+            {{ test.explanation|safe }}
+        </div>
+    </div>
+{% empty %}
+    <p>هنوز تستی برای این مبحث اضافه نشده است.</p>
+{% endfor %}
+
+<style>
+    :root {
+        --correct-ans: #22c55e;
+        --wrong-ans: #ef4444;
+    }
+</style>
+
+<script>
+    function checkAnswer(testIndex, correctAnswer) {
+        const selectedOption = document.querySelector(`input[name="option-${testIndex}"]:checked`);
+        const feedbackDiv = document.getElementById(`feedback-${testIndex}`);
+        const labels = document.querySelectorAll(`#test-${testIndex} .test-options label`);
+
+        if (!selectedOption) {
+            alert('لطفا یک گزینه را انتخاب کنید.');
+            return;
+        }
+
+        labels.forEach(label => {
+            const inputId = label.getAttribute('for');
+            const input = document.getElementById(inputId);
+            if (input.value === correctAnswer) {
+                label.style.backgroundColor = 'var(--correct-ans)';
+                label.style.borderColor = 'var(--correct-ans)';
+                label.style.color = 'white';
+            }
+        });
+
+        if (selectedOption.value === correctAnswer) {
+            feedbackDiv.className = 'correct-answer-feedback correct';
+        } else {
+            feedbackDiv.className = 'correct-answer-feedback wrong';
+            selectedOption.nextElementSibling.style.backgroundColor = 'var(--wrong-ans)';
+            selectedOption.nextElementSibling.style.borderColor = 'var(--wrong-ans)';
+            selectedOption.nextElementSibling.style.color = 'white';
+        }
+        feedbackDiv.style.display = 'block';
+    }
+</script>
+{% endblock %}
