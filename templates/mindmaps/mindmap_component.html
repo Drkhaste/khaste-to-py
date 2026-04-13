@@ -1,0 +1,17 @@
+{% load static %}
+<div class="mindmap-studio-wrapper" style="width:100%;margin:20px 0;">
+    <div class="mindmap-studio-capture" id="capture_{{ mindmap.id }}" style="width:100%;background:transparent;position:relative;">
+        <div
+            id="mms_{{ mindmap.id }}"
+            class="mindmap-studio-container"
+            data-mindmap-data="{{ mindmap.data }}"
+            data-mindmap-layout="{{ mindmap.layout }}"
+            data-line-color="#cbd5e1">
+        </div>
+    </div>
+</div>
+
+<!-- Load jsmind assets if not already loaded -->
+<link rel="stylesheet" href="{% static 'css/jsmind.css' %}">
+<script src="{% static 'vendor/jsmind.js' %}"></script>
+<script src="{% static 'js/mindmap-frontend.js' %}"></script>

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="breadcrumb-container">
+    <div class="breadcrumb-item active"><span>دوره‌های آموزشی</span></div>
+</div>
+
+<div class="course-grid">
+    {% for course in courses %}
+        <div class="content-card">
+            <h2 class="entry-title"><a href="{% url 'courses:course_detail' course.slug %}">{{ course.title }}</a></h2>
+            <div class="entry-content">
+                {{ course.description|safe|truncatewords:30 }}
+            </div>
+            <a href="{% url 'courses:course_detail' course.slug %}" class="btn-topic" style="display:inline-block; margin-top:10px;">مشاهده دوره</a>
+        </div>
+    {% empty %}
+        <p>هیچ دوره‌ای یافت نشد.</p>
+    {% endfor %}
+</div>
+{% endblock %}

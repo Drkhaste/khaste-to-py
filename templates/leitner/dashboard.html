@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/leitner-style.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="sl-container">
+    <h2>جعبه‌های یادگیری من</h2>
+    <div class="sl-box-grid">
+        {% for box in boxes %}
+            <div class="sl-box-card">
+                <div class="sl-box-title">{{ box.title }}</div>
+
+                <!-- Simplified progress bar for now -->
+                <div class="sl-progress-bar">
+                    <div class="sl-progress-learn" style="width: 33%;"></div>
+                    <div class="sl-progress-24h" style="width: 33%;"></div>
+                    <div class="sl-progress-3d" style="width: 34%;"></div>
+                </div>
+
+                <a href="{% url 'leitner:study' box.id 'learn' %}" class="sl-btn sl-btn-learn">۱. در حال یادگیری / مرور</a>
+                <a href="{% url 'leitner:study' box.id '24h' %}" class="sl-btn sl-btn-24">۲. مرور ۲۴ ساعت آینده</a>
+                <a href="{% url 'leitner:study' box.id '3d' %}" class="sl-btn sl-btn-3d">۳. مرور ۳ روز آینده</a>
+            </div>
+        {% empty %}
+            <p>هیچ جعبه لایتنری یافت نشد.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

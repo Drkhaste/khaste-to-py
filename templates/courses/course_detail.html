@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="breadcrumb-container">
+    <div class="breadcrumb-item"><a href="{% url 'courses:course_list' %}">دوره‌ها</a></div>
+    <div class="breadcrumb-item active"><span>{{ course.title }}</span></div>
+</div>
+
+{% for lesson in course.lessons.all %}
+    <details class="section-card">
+        <summary>
+            <div class="sec-title">
+                <i class="fa-solid fa-chalkboard-teacher"></i>
+                {{ lesson.title }}
+            </div>
+            <i class="fa-solid fa-chevron-down"></i>
+        </summary>
+        <div class="card-content">
+            {% if lesson.topics.all %}
+                <ul class="topic-list">
+                    {% for topic in lesson.topics.all %}
+                        <li class="topic-list-item">
+                            <span>{{ topic.title }}</span>
+                            <div class="topic-buttons">
+                                <a href="{% url 'courses:topic_detail' course.slug lesson.slug topic.slug %}" class="btn-topic">درسنامه</a>
+                                <a href="{% url 'courses:topic_tests' course.slug lesson.slug topic.slug %}" class="btn-topic-test">تست</a>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>هیچ مبحثی برای این درس یافت نشد.</p>
+            {% endif %}
+        </div>
+    </details>
+{% empty %}
+    <p>هیچ درسی برای این دوره یافت نشد.</p>
+{% endfor %}
+{% endblock %}

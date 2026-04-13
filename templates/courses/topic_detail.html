@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="breadcrumb-container">
+    <div class="breadcrumb-item"><a href="{% url 'courses:course_detail' topic.lesson.course.slug %}">{{ topic.lesson.course.title }}</a></div>
+    <div class="breadcrumb-item"><a href="{% url 'courses:course_detail' topic.lesson.course.slug %}">{{ topic.lesson.title }}</a></div>
+    <div class="breadcrumb-item active"><span>{{ topic.title }}</span></div>
+</div>
+
+{% for section in topic.sections.all %}
+    <details class="section-card">
+        <summary>
+            <div class="sec-title">
+                <i class="{{ section.section_type.icon_class }}"></i> {{ section.section_type.title }}
+            </div>
+            <i class="fa-solid fa-chevron-down"></i>
+        </summary>
+        <div class="card-content">
+            {{ section.content|safe }}
+        </div>
+    </details>
+{% endfor %}
+
+<div class="flashcard-box">
+    <h3 style="text-align: center;">مرور با فلش کارت</h3>
+    {% if topic.flashcards.all %}
+        {% for flashcard in topic.flashcards.all %}
+            <div class="fc-item">
+                <div style="font-weight: bold;">{{ flashcard.question|safe }}</div>
+                <button class="fc-btn" onclick="toggleAnswer(this)">+</button>
+                <div class="fc-ans">{{ flashcard.answer|safe }}</div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align:center; margin-top: 20px;">هنوز فلش‌کارتی برای این مبحث اضافه نشده است.</p>
+    {% endif %}
+</div>
+
+<script>
+    function toggleAnswer(btn) {
+        const ans = btn.nextElementSibling;
+        if(ans.style.display === 'block'){
+            ans.style.display = 'none';
+            btn.textContent = '+';
+        } else {
+            ans.style.display = 'block';
+            btn.textContent = '-';
+        }
+    }
+</script>
+{% endblock %}
